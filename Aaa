@@ -1,0 +1,537 @@
+
+<div id="aqua-app">
+
+<style>
+#aqua-app {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 24px;
+    font-family: Arial, Tahoma, sans-serif;
+    color: #172033;
+    box-sizing: border-box;
+}
+
+#aqua-app * {
+    box-sizing: border-box;
+}
+
+#aqua-app h2 {
+    color: #102e50;
+    font-size: 26px;
+    margin: 0 0 8px;
+}
+
+#aqua-app .ag-subtitle {
+    color: #64748b;
+    font-size: 15px;
+    margin-bottom: 25px;
+}
+
+#aqua-app .ag-control {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+#aqua-app .ag-number {
+    font-size: 28px;
+    font-weight: bold;
+    color: #2563eb;
+}
+
+#aqua-app input[type=range] {
+    width: 100%;
+    margin: 20px 0 8px;
+    accent-color: #2563eb;
+    cursor: pointer;
+}
+
+#aqua-app .ag-scale {
+    display: flex;
+    justify-content: space-between;
+    color: #64748b;
+    margin-bottom: 20px;
+}
+
+#aqua-app .ag-map {
+    width: 100%;
+    background: #e7eee3;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+#aqua-app svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+#aqua-app .ag-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 20px 0;
+    font-size: 13px;
+}
+
+#aqua-app .ag-dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 4px;
+}
+
+#aqua-app .ag-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+#aqua-app .ag-stat {
+    border: 1px solid #dfe5ec;
+    padding: 16px;
+    border-radius: 14px;
+    background: #ffffff;
+}
+
+#aqua-app .ag-stat span {
+    font-size: 13px;
+    color: #64748b;
+}
+
+#aqua-app .ag-stat strong {
+    display: block;
+    font-size: 28px;
+    margin-top: 10px;
+    color: #102e50;
+}
+
+#aqua-app .ag-result {
+    background: #eff6ff;
+    padding: 18px;
+    border-radius: 14px;
+    margin-top: 20px;
+    line-height: 1.7;
+}
+
+#aqua-app .ag-progress {
+    background: #dbe5ef;
+    height: 12px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+#aqua-app #ag-progress-fill {
+    height: 100%;
+    width: 0;
+    background: #2563eb;
+    transition: width 0.3s;
+}
+
+#aqua-app button {
+    display: block;
+    width: 100%;
+    background: #2563eb;
+    color: white;
+    padding: 13px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    margin-top: 18px;
+    cursor: pointer;
+}
+
+#aqua-app button:hover {
+    background: #1d4ed8;
+}
+
+#aqua-app .ag-note {
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.8;
+    margin-top: 20px;
+}
+
+@media (max-width: 480px) {
+    #aqua-app {
+        padding: 15px;
+        margin: 8px auto;
+    }
+
+    #aqua-app h2 {
+        font-size: 22px;
+    }
+
+    #aqua-app .ag-stat strong {
+        font-size: 23px;
+    }
+}
+</style>
+
+<h2>📍 AquaGuard SmartStation</h2>
+
+<div class="ag-subtitle">
+    ระบบวิเคราะห์ตำแหน่งจุดตรวจสารหนูเพิ่มเติม
+</div>
+
+<div class="ag-control">
+    <b>จำนวนจุดที่สามารถตรวจเพิ่ม</b>
+    <span class="ag-number" id="ag-count">
+        1 จุด
+    </span>
+</div>
+
+<input
+    type="range"
+    id="ag-slider"
+    min="1"
+    max="5"
+    step="1"
+    value="1"
+>
+
+<div class="ag-scale">
+    <span>1</span>
+    <span>2</span>
+    <span>3</span>
+    <span>4</span>
+    <span>5</span>
+</div>
+
+<div class="ag-map">
+
+<svg viewBox="0 0 400 310"
+     xmlns="http://www.w3.org/2000/svg">
+
+    <!-- พื้นหลัง -->
+
+    <rect width="400"
+          height="310"
+          fill="#e7eee3"/>
+
+    <!-- เส้นภูมิประเทศ -->
+
+    <g fill="none"
+       stroke="#c8d5c1"
+       stroke-width="1">
+
+        <path d="M0 0 Q90 150 0 310"/>
+        <path d="M40 0 Q130 150 40 310"/>
+        <path d="M80 0 Q170 150 80 310"/>
+        <path d="M120 0 Q210 150 120 310"/>
+        <path d="M160 0 Q250 150 160 310"/>
+        <path d="M200 0 Q290 150 200 310"/>
+        <path d="M240 0 Q330 150 240 310"/>
+        <path d="M280 0 Q370 150 280 310"/>
+        <path d="M320 0 Q410 150 320 310"/>
+
+    </g>
+
+    <!-- ขอบแม่น้ำ -->
+
+    <path
+        d="M15 35
+           L65 48
+           L110 95
+           L160 150
+           L210 145
+           L260 160
+           L320 220
+           L385 260"
+        fill="none"
+        stroke="#aed6eb"
+        stroke-width="32"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+    />
+
+    <!-- แม่น้ำ -->
+
+    <path
+        d="M15 35
+           L65 48
+           L110 95
+           L160 150
+           L210 145
+           L260 160
+           L320 220
+           L385 260"
+        fill="none"
+        stroke="#4b92c4"
+        stroke-width="19"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+    />
+
+    <!-- ชุมชนจำลอง -->
+
+    <g fill="#64748b">
+
+        <path d="M65 145 L75 135 L85 145
+                 H81 V158 H69 V145 Z"/>
+
+        <path d="M125 48 L135 38 L145 48
+                 H141 V61 H129 V48 Z"/>
+
+        <path d="M270 78 L280 68 L290 78
+                 H286 V91 H274 V78 Z"/>
+
+        <path d="M195 225 L205 215 L215 225
+                 H211 V238 H199 V225 Z"/>
+
+        <path d="M345 160 L355 150 L365 160
+                 H361 V173 H349 V160 Z"/>
+
+    </g>
+
+    <!-- สถานีตรวจเดิม -->
+
+    <g fill="#315be4"
+       stroke="white"
+       stroke-width="2.5">
+
+        <circle cx="15" cy="35" r="9"/>
+        <circle cx="210" cy="145" r="9"/>
+        <circle cx="385" cy="260" r="9"/>
+
+    </g>
+
+    <!-- รัศมีแสดงจุดที่ได้รับเลือก -->
+
+    <g fill="#ea580c" opacity="0.15">
+
+        <circle id="ag-halo0"
+                cx="65" cy="48" r="23"
+                visibility="hidden"/>
+
+        <circle id="ag-halo1"
+                cx="110" cy="95" r="23"
+                visibility="hidden"/>
+
+        <circle id="ag-halo2"
+                cx="160" cy="150" r="23"
+                visibility="hidden"/>
+
+        <circle id="ag-halo3"
+                cx="260" cy="160" r="23"
+                visibility="hidden"/>
+
+        <circle id="ag-halo4"
+                cx="320" cy="220" r="23"
+                visibility="hidden"/>
+
+    </g>
+
+    <!-- จุดทางเลือก -->
+
+    <g fill="#98a4b5"
+       stroke="white"
+       stroke-width="2.5">
+
+        <circle id="ag-p0"
+                cx="65" cy="48" r="9"/>
+
+        <circle id="ag-p1"
+                cx="110" cy="95" r="9"/>
+
+        <circle id="ag-p2"
+                cx="160" cy="150" r="9"/>
+
+        <circle id="ag-p3"
+                cx="260" cy="160" r="9"/>
+
+        <circle id="ag-p4"
+                cx="320" cy="220" r="9"/>
+
+    </g>
+
+    <!-- ชื่อตำแหน่ง -->
+
+    <g font-size="12"
+       font-weight="bold"
+       fill="#9a3412"
+       text-anchor="middle">
+
+        <text id="ag-t0"
+              x="65" y="30"
+              visibility="hidden">P1</text>
+
+        <text id="ag-t1"
+              x="110" y="77"
+              visibility="hidden">P2</text>
+
+        <text id="ag-t2"
+              x="160" y="132"
+              visibility="hidden">P3</text>
+
+        <text id="ag-t3"
+              x="260" y="142"
+              visibility="hidden">P4</text>
+
+        <text id="ag-t4"
+              x="320" y="202"
+              visibility="hidden">P5</text>
+
+    </g>
+
+    <text x="12" y="295"
+          font-size="11"
+          fill="#64748b">
+        แผนที่จำลองเพื่อการศึกษา
+    </text>
+
+</svg>
+
+</div>
+
+<!-- คำอธิบายสัญลักษณ์ -->
+
+<div class="ag-legend">
+
+    <span>
+        <i class="ag-dot"
+           style="background:#315be4"></i>
+        จุดตรวจเดิม
+    </span>
+
+    <span>
+        <i class="ag-dot"
+           style="background:#ea580c"></i>
+        จุดเสนอเพิ่มเติม
+    </span>
+
+    <span>
+        <i class="ag-dot"
+           style="background:#98a4b5"></i>
+        จุดทางเลือก
+    </span>
+
+</div>
+
+<!-- สรุปผล -->
+
+<div class="ag-grid">
+
+    <div class="ag-stat">
+        <span>สถานีตรวจเดิม</span>
+        <strong>3 จุด</strong>
+    </div>
+
+    <div class="ag-stat">
+        <span>สถานีหลังเพิ่ม</span>
+        <strong id="ag-total">4 จุด</strong>
+    </div>
+
+    <div class="ag-stat">
+        <span>ความครอบคลุมเดิม</span>
+        <strong id="ag-before">26.7%</strong>
+    </div>
+
+    <div class="ag-stat">
+        <span>ความครอบคลุมใหม่</span>
+        <strong id="ag-after">40.0%</strong>
+    </div>
+
+</div>
+
+<div class="ag-result">
+
+    <b>ผลการวิเคราะห์ทางคณิตศาสตร์</b>
+
+    <div id="ag-recommend">
+        กำลังประมวลผล...
+    </div>
+
+    <div class="ag-progress">
+        <div id="ag-progress-fill"></div>
+    </div>
+
+    <div id="ag-improvement"></div>
+
+</div>
+
+<button type="button" id="ag-reset">
+    ↻ รีเซ็ตการจำลอง
+</button>
+
+<div class="ag-note">
+    แบบจำลองนี้กำหนดแม่น้ำยาว 30 กิโลเมตร
+    มีสถานีเดิม 3 จุด และจุดทางเลือก 5 จุด
+    โดยสมมติระยะครอบคลุมตามแนวแม่น้ำ
+    2 กิโลเมตรในแต่ละทิศทางต่อสถานี
+    ข้อมูลทั้งหมดเป็นข้อมูลจำลอง
+    ไม่ใช่ผลตรวจสารหนูจริง
+    และไม่สามารถใช้รับรองความปลอดภัยของน้ำได้
+</div>
+
+<script>
+(function () {
+
+    var existing = [0, 16, 30];
+    var candidates = [4, 8, 12, 20, 25];
+    var riverLength = 30;
+    var radius = 2;
+
+    function get(id) {
+        return document.getElementById(id);
+    }
+
+    // คำนวณช่วงความครอบคลุม
+
+    function coverage(stations) {
+
+        var ranges = [];
+        var total = 0;
+        var end = 0;
+        var i;
+
+        for (i = 0; i < stations.length; i++) {
+
+            ranges.push([
+                Math.max(0, stations[i] - radius),
+                Math.min(
+                    riverLength,
+                    stations[i] + radius
+                )
+            ]);
+
+        }
+
+        ranges.sort(function(a, b) {
+            return a[0] - b[0];
+        });
+
+        for (i = 0; i < ranges.length; i++) {
+
+            var a = ranges[i][0];
+            var b = ranges[i][1];
+
+            if (b > end) {
+
+                total += b - Math.max(a, end);
+                end = b;
+
+            }
+        }
+
+        return total / riverLength * 100;
+
+    }
+
+    // ค้นหาชุดตำแหน่งที่ดีที่สุด
+    // Exhaustive Search Optimization
+
+    function optimize(k) {
+
+        var best = [];
+        var bestScore = -1;
+
+        for (var mask = 0; mask < 32; mask++) {
+
+            var group = []
